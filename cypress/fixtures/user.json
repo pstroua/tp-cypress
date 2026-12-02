@@ -1,0 +1,17 @@
+{
+  "name": "Test QA",
+  "password": "Test@1234",
+  "day": "10",
+  "month": "May",
+  "year": "1995",
+  "firstName": "Test",
+  "lastName": "QA",
+  "company": "QA Corp",
+  "address": "10 rue de Paris",
+  "address2": "Bat A",
+  "country": "Canada",
+  "state": "Quebec",
+  "city": "Montreal",
+  "zipcode": "H2X1Y4",
+  "mobile": "0612345678"
+}

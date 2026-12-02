@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-02T19:51:47.959Z",
+    "end": "2026-12-02T19:52:11.816Z",
+    "duration": 23857,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "48c30f0a-45fd-46d8-8651-9ffa995335eb",
+      "title": "",
+      "fullFile": "cypress\\e2e\\commande.cy.js",
+      "file": "cypress\\e2e\\commande.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "efe8c671-b796-4781-bb65-d0370deb420b",
+          "title": "Produits, panier et paiement",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Passer commande sans être connecté",
+              "fullTitle": "Produits, panier et paiement Passer commande sans être connecté",
+              "timedOut": null,
+              "duration": 4588,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_ProductsPage.default.visit();\n_ProductsPage.default.addFirstProductToCart();\n_ProductsPage.default.viewCart();\n_CartPage.default.proceedToCheckout();\n// le site demande de se connecter avant de commander\n_CartPage.default.loginModal().should('be.visible').and('contain', 'Register / Login');",
+              "err": {},
+              "uuid": "e14a3b1f-61d6-45a0-9280-2e3821cbde27",
+              "parentUUID": "efe8c671-b796-4781-bb65-d0370deb420b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Commande complète jusqu'au paiement",
+              "fullTitle": "Produits, panier et paiement Commande complète jusqu'au paiement",
+              "timedOut": null,
+              "duration": 19133,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Se connecter\ncreerCompte(user, email);\n// ajout du produit au panier\n_ProductsPage.default.visit();\n_ProductsPage.default.addFirstProductToCart();\n_ProductsPage.default.viewCart();\n_CartPage.default.proceedToCheckout();\n// page checkout : l'adresse meme que celle du compte\n_CheckoutPage.default.deliveryAddress().should('contain', user.address).and('contain', user.city);\n_CheckoutPage.default.addComment('Commande de test Cypress');\n_CheckoutPage.default.placeOrder();\n// paiement\n_PaymentPage.default.fillCard(carte);\n_PaymentPage.default.pay();\n// vérifications\n_PaymentPage.default.orderPlaced().should('be.visible');\ncy.contains('Congratulations! Your order has been confirmed!').should('be.visible');\n// delete compte\ncy.get('[data-qa=\"continue-button\"]').click();\n_HomePage.default.deleteAccount();",
+              "err": {},
+              "uuid": "6b07ea39-e43e-4cd5-96f8-c4ac12638639",
+              "parentUUID": "efe8c671-b796-4781-bb65-d0370deb420b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e14a3b1f-61d6-45a0-9280-2e3821cbde27",
+            "6b07ea39-e43e-4cd5-96f8-c4ac12638639"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 23721,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

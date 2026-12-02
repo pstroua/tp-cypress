@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"d2abc1fbbc249288ab4cf7a88ef2b121","name":"Création de compte client","statistic":{"failed":0,"broken":0,"skipped":0,"passed":5,"unknown":0,"total":5}},{"uid":"6d58e06cb4829c50ba622f05ba28806f","name":"Produits, panier et paiement","statistic":{"failed":0,"broken":0,"skipped":0,"passed":2,"unknown":0,"total":2}}]}

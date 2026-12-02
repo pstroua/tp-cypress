@@ -1,0 +1,258 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false,
+    "start": "2026-12-02T19:51:47.959Z",
+    "end": "2026-12-02T19:52:47.694Z",
+    "duration": 59735
+  },
+  "results": [
+    {
+      "uuid": "194c0543-0c38-446d-822b-b6ec950c2912",
+      "title": "",
+      "fullFile": "cypress\\e2e\\signup.cy.js",
+      "file": "cypress\\e2e\\signup.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1216fce5-b04a-4c43-9446-d9850fd7acc1",
+          "title": "Création de compte client",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": " Création de compte avec données valides",
+              "fullTitle": "Création de compte client  Création de compte avec données valides",
+              "timedOut": null,
+              "duration": 9285,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_SignupLoginPage.default.fillSignup(user.name, email);\n_SignupLoginPage.default.submitSignup();\n_AccountInfoPage.default.fillForm(user);\n_AccountInfoPage.default.submit();\ncy.url().should('include', '/account_created');\n_AccountCreatedPage.default.title().should('be.visible');\n_AccountCreatedPage.default.continue();\n_HomePage.default.loggedInAs().should('contain', user.name);\n_HomePage.default.deleteAccount();",
+              "err": {},
+              "uuid": "6f78109c-dcd4-495a-bbf2-0f10b66d410e",
+              "parentUUID": "1216fce5-b04a-4c43-9446-d9850fd7acc1",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Suppression du compte",
+              "fullTitle": "Création de compte client Suppression du compte",
+              "timedOut": null,
+              "duration": 9894,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "creerCompte(user, email);\n_HomePage.default.deleteAccount();\ncy.get('[data-qa=\"continue-button\"]').click();\n_HomePage.default.loggedInAs().should('not.exist');",
+              "err": {},
+              "uuid": "9de74162-2cec-4461-90bd-73b738144e64",
+              "parentUUID": "1216fce5-b04a-4c43-9446-d9850fd7acc1",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Inscription avec un email déjà utilisé",
+              "fullTitle": "Création de compte client Inscription avec un email déjà utilisé",
+              "timedOut": null,
+              "duration": 10943,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "creerCompte(user, email);\n_HomePage.default.logout();\n_SignupLoginPage.default.visit();\n_SignupLoginPage.default.fillSignup(user.name, email);\n_SignupLoginPage.default.submitSignup();\n_SignupLoginPage.default.errorMessage().should('be.visible');\ncy.url().should('include', '/signup');",
+              "err": {},
+              "uuid": "5c8e4a47-cf7d-44ae-93a7-05a459ecc0af",
+              "parentUUID": "1216fce5-b04a-4c43-9446-d9850fd7acc1",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": " Création de compte sans mot de passe",
+              "fullTitle": "Création de compte client  Création de compte sans mot de passe",
+              "timedOut": null,
+              "duration": 2931,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_SignupLoginPage.default.fillSignup(user.name, email);\n_SignupLoginPage.default.submitSignup();\n_AccountInfoPage.default.fillForm(user, {\n  skipPassword: true\n});\n_AccountInfoPage.default.submit();\n_AccountInfoPage.default.passwordField().invoke('prop', 'validationMessage').should('not.be.empty');\ncy.url().should('not.include', '/account_created');",
+              "err": {},
+              "uuid": "ffa79554-21ec-487c-badb-9ec99c0e53cb",
+              "parentUUID": "1216fce5-b04a-4c43-9446-d9850fd7acc1",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": " Inscription avec un email au format invalide",
+              "fullTitle": "Création de compte client  Inscription avec un email au format invalide",
+              "timedOut": null,
+              "duration": 730,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_SignupLoginPage.default.fillSignup(user.name, 'test@');\n_SignupLoginPage.default.submitSignup();\n_SignupLoginPage.default.signupEmailField().invoke('prop', 'validationMessage').should('not.be.empty');\ncy.url().should('include', '/login');",
+              "err": {},
+              "uuid": "48a026dc-d732-42a9-a50a-939947a0a526",
+              "parentUUID": "1216fce5-b04a-4c43-9446-d9850fd7acc1",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "6f78109c-dcd4-495a-bbf2-0f10b66d410e",
+            "9de74162-2cec-4461-90bd-73b738144e64",
+            "5c8e4a47-cf7d-44ae-93a7-05a459ecc0af",
+            "ffa79554-21ec-487c-badb-9ec99c0e53cb",
+            "48a026dc-d732-42a9-a50a-939947a0a526"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 33783,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "48c30f0a-45fd-46d8-8651-9ffa995335eb",
+      "title": "",
+      "fullFile": "cypress\\e2e\\commande.cy.js",
+      "file": "cypress\\e2e\\commande.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "efe8c671-b796-4781-bb65-d0370deb420b",
+          "title": "Produits, panier et paiement",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Passer commande sans être connecté",
+              "fullTitle": "Produits, panier et paiement Passer commande sans être connecté",
+              "timedOut": null,
+              "duration": 4588,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_ProductsPage.default.visit();\n_ProductsPage.default.addFirstProductToCart();\n_ProductsPage.default.viewCart();\n_CartPage.default.proceedToCheckout();\n// le site demande de se connecter avant de commander\n_CartPage.default.loginModal().should('be.visible').and('contain', 'Register / Login');",
+              "err": {},
+              "uuid": "e14a3b1f-61d6-45a0-9280-2e3821cbde27",
+              "parentUUID": "efe8c671-b796-4781-bb65-d0370deb420b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Commande complète jusqu'au paiement",
+              "fullTitle": "Produits, panier et paiement Commande complète jusqu'au paiement",
+              "timedOut": null,
+              "duration": 19133,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Se connecter\ncreerCompte(user, email);\n// ajout du produit au panier\n_ProductsPage.default.visit();\n_ProductsPage.default.addFirstProductToCart();\n_ProductsPage.default.viewCart();\n_CartPage.default.proceedToCheckout();\n// page checkout : l'adresse meme que celle du compte\n_CheckoutPage.default.deliveryAddress().should('contain', user.address).and('contain', user.city);\n_CheckoutPage.default.addComment('Commande de test Cypress');\n_CheckoutPage.default.placeOrder();\n// paiement\n_PaymentPage.default.fillCard(carte);\n_PaymentPage.default.pay();\n// vérifications\n_PaymentPage.default.orderPlaced().should('be.visible');\ncy.contains('Congratulations! Your order has been confirmed!').should('be.visible');\n// delete compte\ncy.get('[data-qa=\"continue-button\"]').click();\n_HomePage.default.deleteAccount();",
+              "err": {},
+              "uuid": "6b07ea39-e43e-4cd5-96f8-c4ac12638639",
+              "parentUUID": "efe8c671-b796-4781-bb65-d0370deb420b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e14a3b1f-61d6-45a0-9280-2e3821cbde27",
+            "6b07ea39-e43e-4cd5-96f8-c4ac12638639"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 23721,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
